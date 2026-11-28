@@ -1,0 +1,8 @@
+{
+  "negativeScenarios": [
+    { "id": "TC_LOGIN_02", "title": "wrong password is rejected", "username": "no_such_user_123", "password": "wrong_password" },
+    { "id": "TC_LOGIN_03", "title": "empty credentials are rejected", "username": "", "password": "" },
+    { "id": "TC_LOGIN_04", "title": "empty password is rejected", "username": "some_user", "password": "" }
+  ],
+  "expectedError": "Invalid Login details"
+}

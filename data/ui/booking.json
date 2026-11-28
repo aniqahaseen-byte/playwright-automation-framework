@@ -1,0 +1,27 @@
+{
+  "search": {
+    "location": "Sydney",
+    "hotels": "Hotel Creek",
+    "roomType": "Standard",
+    "roomNos": "1",
+    "adults": "2",
+    "children": "0",
+    "checkInInDays": 1,
+    "checkOutInDays": 3
+  },
+  "searchErrors": {
+    "noLocation": "Please Select a Location",
+    "checkOutBeforeCheckIn": "Check-Out Date shall be after than Check-In Date"
+  },
+  "selectErrors": { "noHotelSelected": "Please Select a Hotel" },
+  "customer": {
+    "firstName": "Aniqa",
+    "lastName": "Haseen",
+    "address": "FAST-NUCES, Karachi, Pakistan",
+    "cardNumber": "1234567890123456",
+    "cardType": "VISA",
+    "expiryMonth": "December",
+    "cvv": "123"
+  },
+  "bookingErrors": { "noFirstName": "Please Enter your First Name" }
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "id": "TC_API_01",
+    "name": "GET all posts returns 100 posts",
+    "method": "GET",
+    "endpoint": "/posts",
+    "expectedStatus": 200,
+    "expectedHeaders": { "content-type": "application/json" },
+    "expectedArrayLength": 100,
+    "schema": "post",
+    "schemaOn": "array"
+  },
+  {
+    "id": "TC_API_02",
+    "name": "GET a single post by id",
+    "method": "GET",
+    "endpoint": "/posts/1",
+    "expectedStatus": 200,
+    "expectedHeaders": { "content-type": "application/json" },
+    "expectedBody": { "id": 1, "userId": 1 },
+    "schema": "post",
+    "schemaOn": "object"
+  },
+  {
+    "id": "TC_API_03",
+    "name": "GET posts filtered by userId",
+    "method": "GET",
+    "endpoint": "/posts?userId=1",
+    "expectedStatus": 200,
+    "expectedArrayLength": 10,
+    "allItemsMatch": { "userId": 1 }
+  },
+  {
+    "id": "TC_API_04",
+    "name": "GET a non-existent post returns 404",
+    "method": "GET",
+    "endpoint": "/posts/99999",
+    "expectedStatus": 404
+  },
+  {
+    "id": "TC_API_05",
+    "name": "POST creates a new post",
+    "method": "POST",
+    "endpoint": "/posts",
+    "payload": { "title": "Playwright API test", "body": "created from framework", "userId": 1 },
+    "expectedStatus": 201,
+    "expectedBody": { "title": "Playwright API test", "body": "created from framework", "userId": 1 },
+    "schema": "post",
+    "schemaOn": "object"
+  },
+  {
+    "id": "TC_API_06",
+    "name": "PUT replaces a post",
+    "method": "PUT",
+    "endpoint": "/posts/1",
+    "payload": { "id": 1, "title": "Updated title", "body": "Updated body", "userId": 1 },
+    "expectedStatus": 200,
+    "expectedBody": { "id": 1, "title": "Updated title", "body": "Updated body" },
+    "schema": "post",
+    "schemaOn": "object"
+  },
+  {
+    "id": "TC_API_07",
+    "name": "PATCH partially updates a post",
+    "method": "PATCH",
+    "endpoint": "/posts/1",
+    "payload": { "title": "Patched title" },
+    "expectedStatus": 200,
+    "expectedBody": { "id": 1, "title": "Patched title" }
+  },
+  {
+    "id": "TC_API_08",
+    "name": "DELETE removes a post",
+    "method": "DELETE",
+    "endpoint": "/posts/1",
+    "expectedStatus": 200
+  }
+]
