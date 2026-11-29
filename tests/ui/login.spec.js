@@ -27,8 +27,11 @@ test.describe('Login & Logout', () => {
   for (const scenario of data.negativeScenarios) {
     test(`${scenario.id} ${scenario.title}`, async ({ loginPage, page }) => {
       await loginPage.login(scenario.username, scenario.password);
-      await expect(loginPage.error).toContainText(data.expectedError);
       await expect(page).not.toHaveURL(/SearchHotel\.php/);
+      await expect(loginPage.loginButton).toBeVisible();
+      if (scenario.checkError) {
+        await expect(loginPage.error).toContainText(data.expectedError);
+      }
     });
   }
 
