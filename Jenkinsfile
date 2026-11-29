@@ -8,6 +8,7 @@ pipeline {
     IMAGE = 'playwright-framework'
     CONTAINER = "pw-run-${env.BUILD_NUMBER}"
     PATH = "C:\\Users\\aniqa\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
+    PATH = "C:\\Users\\aniqa\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
   }
 
   triggers {
@@ -63,3 +64,4 @@ pipeline {
     }
   }
 }
+
