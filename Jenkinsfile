@@ -25,6 +25,16 @@ pipeline {
       steps { checkout scm }
     }
 
+    stage('Clean old results') {
+      steps {
+        script {
+          for (d in ['allure-results', 'allure-report', 'playwright-report', 'screenshots', 'logs']) {
+            dir(d) { deleteDir() }
+          }
+        }
+      }
+    }
+
     stage('Build Docker image') {
       steps {
         script {
@@ -63,4 +73,5 @@ pipeline {
     }
   }
 }
+
 
